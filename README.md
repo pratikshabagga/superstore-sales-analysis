@@ -4,7 +4,7 @@
 A store manager  wants to understand their sales, profit  and loss region wise and category wise , so they can decide which region or category they need to focus upon to improve their sales and to see their overall performance.
 
 ## Data
-- Source: Kaggle – Sample Superstore datasetle
+- Source: Kaggle – Sample Superstore dataset
 - Rows: 9,994
 - Years: 2014–2017
 
