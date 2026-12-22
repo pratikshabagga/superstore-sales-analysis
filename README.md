@@ -1,7 +1,7 @@
 # Superstore Sales Analysis
 
 ## Business Problem
-A store manager  wants to understand their sales, profit  and loss region wise and category wise , so they can decide the which region or category they need to focus upon to improve their sales and to see their overall performance.
+A store manager  wants to understand their sales, profit  and loss region wise and category wise , so they can decide which region or category they need to focus upon to improve their sales and to see their overall performance.
 
 ## Data
 - Source: Kaggle
@@ -16,18 +16,18 @@ A store manager  wants to understand their sales, profit  and loss region wise a
 5. Who are the top 10 customers by sales?
 6. Label each row’s discount as 'None' (0), 'Low' (under 0.2), 'Medium' (under 0.4) or 'High'. What’s the total profit per label?
 7. How many orders and how much in sales does each Ship Mode have?
-8. What are the total sales per year? Look at the date format first, because it isn’t YYYY-MM-DD.
+8. What are the total sales per year? 
 
 
 
 ## Key Findings
-- Total sales were 2.297M, and total profit was 286.397K. 
-- Sales increased from 484.247K (2014) to 733.215K (2017), with a dip in 2015.
+- Total sales were 2.30M, and total profit was 286K. 
+- Sales increased from 484K (2014) to 733K (2017), with a dip in 2015.
 - West is the strongest-performing region, while Central has the lowest profit despite generating higher sales than South.
 - The most profitable sub-categories are Copiers, Phones, and Accessories.
-- Tables, Supplies, and Bookcases operate at a loss. Orders with high discounts generated a loss of 122.616K, compared with a profit of 320.988K from orders with no discount.
+- Tables, Supplies, and Bookcases operate at a loss. Orders with high discounts generated a loss of 123K, compared with a profit of 321K from orders with no discount.
 
 
 ## Recommendation
-Revise the  discount rates on categories Tables, Supplies, and Bookcase and Central region as well. 
-especially on Tables category as it produced the highest loss of 17.725K followed by Supplies and Bookcase
+Cut down the  discount rates on categories Tables, Supplies, and Bookcase. 
+Especially on Tables category as it produced the highest loss of 18K followed by Supplies and Bookcase
