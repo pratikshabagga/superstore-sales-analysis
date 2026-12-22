@@ -1,4 +1,4 @@
--- How many unique orders are there, and what are the total sales and total profit?
+
 -- i am using distinct to get  the unique  OrderID  for total i am using
 -- Q1: How many unique orders, total sales and total profit?
 SELECT count( distinct "Order ID" ) AS total_orders ,sum ("Sales") as total_sales, sum("Profit") as total_profit FROM superstore;
@@ -12,7 +12,7 @@ select Sum(sales) as Total_Sales , Sum(Profit) as Total_Profit , Region from Sup
 -- 501239.8908	39706.3625	Central
 -- 391721.905	46749.4303	South
 -- 
--- Q3: Which are the top 5 Sub-Categories by profit?`
+-- Q3: Which are the top 5 Sub-Categories by profit?
 -- for top Sub-Category I am using  group by  and sum for  total Profit 
 select "Sub-Category" , sum(Profit) as Total_Profit from Superstore group by  "Sub-Category" order by  sum(Profit) DESC limit 5 ;
 
