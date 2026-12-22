@@ -4,7 +4,7 @@
 A store manager  wants to understand their sales, profit  and loss region wise and category wise , so they can decide which region or category they need to focus upon to improve their sales and to see their overall performance.
 
 ## Data
-- Source: Kaggle
+- Source: KaggIt should be Kaggle – Sample Superstore datasetle
 - Rows: 9,994
 - Years: 2014–2017
 
@@ -29,5 +29,4 @@ A store manager  wants to understand their sales, profit  and loss region wise a
 
 
 ## Recommendation
-Cut down the  discount rates on categories Tables, Supplies, and Bookcase. 
-Especially on Tables category as it produced the highest loss of 18K followed by Supplies and Bookcase
+Next step: check whether Tables, Supplies and Bookcases are mostly sold at high discounts before changing discount rates.
