@@ -1,7 +1,7 @@
 # Superstore Sales Analysis
 
 ## Business Problem
-A store manager  wants to understand their sales, profit  and loss region wise and category wise , so they can decide which region or category they need to focus upon to improve their sales and to see their overall performance.
+A store manager wants to understand their sales, profit and loss by region and category wise, so they can decide which region or category they need to focus upon to improve their sales and to see their overall performance.
 
 ## Data
 - Source: Kaggle – Sample Superstore dataset
@@ -9,7 +9,7 @@ A store manager  wants to understand their sales, profit  and loss region wise a
 - Years: 2014–2017
 
 ## Questions Answered
-1. How many unique orders,  total sales and total profit?
+1. How many unique orders,total sales and total profit?
 2. What are the total sales and profit per Region, highest sales first?
 3. Which are the top 5 Sub-Categories by profit?
 4. Which Sub-Categories are losing money (total profit below 0)?
@@ -18,15 +18,12 @@ A store manager  wants to understand their sales, profit  and loss region wise a
 7. How many orders and how much in sales does each Ship Mode have?
 8. What are the total sales per year? 
 
-
-
 ## Key Findings
 - Total sales were 2.30M, and total profit was 286K. 
 - Sales increased from 484K (2014) to 733K (2017), with a dip in 2015.
 - West is the strongest-performing region, while Central has the lowest profit despite generating higher sales than South.
 - The most profitable sub-categories are Copiers, Phones, and Accessories.
 - Tables, Supplies, and Bookcases operate at a loss. Orders with high discounts generated a loss of 123K, compared with a profit of 321K from orders with no discount.
-
 
 ## Recommendation
 Next step: check whether Tables, Supplies and Bookcases are mostly sold at high discounts before changing discount rates.
