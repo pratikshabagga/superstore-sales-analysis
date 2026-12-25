@@ -24,6 +24,7 @@ A store manager wants to understand their sales, profit and loss by region and c
 - West is the strongest-performing region, while Central has the lowest profit despite generating higher sales than South.
 - The most profitable sub-categories are Copiers, Phones, and Accessories.
 - Tables, Supplies, and Bookcases operate at a loss. Orders with high discounts generated a loss of 123K, compared with a profit of 321K from orders with no discount.
+- Pending Q5,Q7 needs to be rerun. 
 
 ## Recommendation
 Next step: check whether Tables, Supplies and Bookcases are mostly sold at high discounts before changing discount rates.
