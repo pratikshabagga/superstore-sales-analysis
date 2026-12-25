@@ -19,7 +19,8 @@ A store manager wants to understand their sales, profit and loss by region and c
 8. What are the total sales per year? 
 
 ## Key Findings
-- Total sales were 2.30M, and total profit was 286K. 
+- Total sales were 2.30M, and total profit was 286K.
+- There were 5,009 unique orders.
 - Sales increased from 484K (2014) to 733K (2017), with a dip in 2015.
 - West is the strongest-performing region, while Central has the lowest profit despite generating higher sales than South.
 - The most profitable sub-categories are Copiers, Phones, and Accessories.
