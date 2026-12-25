@@ -1,7 +1,7 @@
 # Superstore Sales Analysis
 
 ## Business Problem
-A store manager wants to understand their sales, profit and loss by region and category wise, so they can decide which region or category they need to focus upon to improve their sales and to see their overall performance.
+A store manager wants to understand their sales, profit and loss by region and category, so they can decide which region or category they need to focus upon to improve their sales and to see their overall performance.
 
 ## Data
 - Source: Kaggle – Sample Superstore dataset
@@ -9,7 +9,7 @@ A store manager wants to understand their sales, profit and loss by region and c
 - Years: 2014–2017
 
 ## Questions Answered
-1. How many unique orders,total sales and total profit?
+1. How many unique orders, total sales and total profit?
 2. What are the total sales and profit per Region, highest sales first?
 3. Which are the top 5 Sub-Categories by profit?
 4. Which Sub-Categories are losing money (total profit below 0)?
