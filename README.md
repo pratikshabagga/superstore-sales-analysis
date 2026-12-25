@@ -9,9 +9,9 @@ A store manager wants to understand their sales, profit and loss by region and c
 - Years: 2014–2017
 ## Files and how to run:
 steps
-- create the database. click on the file-> new database 
-- import the csv from data folder file -> import csv
-- open the sql.pro in the analysis folder click on execute button.  file-> open project(browse to data folder find sql.pro file)
+- Create the database. click on the file-> new database 
+- Import the csv from data folder file -> import csv
+- Open the sql.pro in the analysis folder click on execute button.  file-> open project(browse to data folder find sql.pro file)
 ## Questions Answered
 1. How many unique orders, total sales and total profit?
 2. What are the total sales and profit per Region, highest sales first?
