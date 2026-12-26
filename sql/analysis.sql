@@ -69,7 +69,7 @@ Select "Ship Mode", Count(DISTINCT "Order ID") as Total_Orders, Sum(Sales) Total
 -- Standard Class	2994	1358215.743
 -- 
 -- 
--- Q8:What are the total sales per year? Look at the date format first, because it isn’t YYYY-MM-DD.
+-- Q8:What are the total sales per year? 
 -- use substr("Order Date" , -4) to got the year then use sum(sales) group them by substr("Order Date" , -4) 
 select substr("Order Date" , -4) as Year, SUM(Sales) as Total_sales from Superstore GROUP by substr("Order Date" , -4);
 -- Finding : 2014: 484247.4981   2015:	470532.509     2016	: 609205.598    2017:	733215.2552

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="Superstore.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="2475"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="Superstore" custom_title="0" dock_id="2" table="4,10:mainSuperstore"/><dock_state state="000000ff00000000fd000000010000000200000774000003fffc0100000002fb000000160064006f0063006b00420072006f00770073006500310100000000ffffffff0000000000000000fb000000160064006f0063006b00420072006f00770073006500320100000000000007740000013300ffffff000002690000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings><table schema="main" name="Superstore" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="48"/><column index="2" value="119"/><column index="3" value="87"/><column index="4" value="87"/><column index="5" value="119"/><column index="6" value="79"/><column index="7" value="167"/><column index="8" value="95"/><column index="9" value="111"/><column index="10" value="135"/><column index="11" value="119"/><column index="12" value="74"/><column index="13" value="63"/><column index="14" value="127"/><column index="15" value="127"/><column index="16" value="95"/><column index="17" value="300"/><column index="18" value="79"/><column index="19" value="57"/><column index="20" value="57"/><column index="21" value="87"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="SQL 1*">-- Write one query for 2017 with ONE ROW PER MONTH, IN MONTH ORDER. Show TOTAL SALES, TOTAL NUMBERS OF ORDERS(Order IDs are repeated across rows,
+-- so count DISTINCT ones) and average order value, all named with AS. From the output, pick the month with the BIGGEST DROP compared with the month before it.
+-- Prediction 12 rows month wise 4 cols 
+SELECT
+    CAST(substr(&quot;Order Date&quot;, 1, INSTR(&quot;Order Date&quot;, '/')-1) AS INTEGER) AS month,
+    SUM(Sales) AS total_sales,
+    COUNT(DISTINCT &quot;Order ID&quot;) AS number_of_orders,
+    SUM(Sales) * 1.0 / COUNT(DISTINCT &quot;Order ID&quot;) AS avg_order_value
+FROM Superstore
+WHERE substr(&quot;Order Date&quot;, -4) = '2017'
+GROUP BY month
+ORDER BY month;
+
+-- output biggest drop is in 12 th month ( because of the sales amount drop) with the drop of 34,618.51
+-- 1	43971.374	69	637.266289855073
+-- 2	20301.1334	53	383.040252830189
+-- 3	58872.3528	118	498.918244067797
+-- 4	36521.5361	116	314.840828448276
+-- 5	44261.1102	118	375.094154237288
+-- 6	52981.7257	133	398.358839849624
+-- 7	45264.416	111	407.787531531531
+-- 8	63120.888	111	568.656648648649
+-- 9	87866.652	226	388.790495575221
+-- 10	77776.9232	147	529.094715646259
+-- 11	118447.825	261	453.823084291188
+-- 12	83829.3188	224	374.238030357143
+
+-- compare  matched 
+-- predicted 733K (2017)
+SELECT ROUND(SUM(Sales), 2) FROM Superstore WHERE substr(&quot;Order Date&quot;, -4) = '2017';
+-- output
+--733215.26
+-- compare matched
+
+-- For ONLY those 2 months, write a query showing sales per REGION per month.
+-- prediction  8 rows 5 cols 
+select CAST(substr(&quot;Order Date&quot;, 1, INSTR(&quot;Order Date&quot;, '/')-1) AS INTEGER) as month,Region as region, Sum(sales) as sales,
+ COUNT(DISTINCT &quot;Order ID&quot;) AS number_of_orders ,
+ SUM(Sales) * 1.0 / COUNT(DISTINCT &quot;Order ID&quot;) AS avg_order_value from Superstore
+ where  substr(&quot;Order Date&quot;, -4) = '2017' and CAST(substr(&quot;Order Date&quot;, 1, INSTR(&quot;Order Date&quot;, '/')-1) AS INTEGER) in (12,11) GROUP by month, 	 Region order by month;
+-- output -- FINDING  East and South region sales were low compared to 11th month
+-- 11	Central	15154.978	61	248.442262295082
+-- 11	East	45633.639	74	616.670797297297
+-- 11	South	28717.421	49	586.069816326531
+-- 11	West	28941.787	77	375.867363636364
+-- 12	Central	18883.0708	53	356.284354716981
+-- 12	East	20084.416	67	299.767402985075
+-- 12	South	15209.737	33	460.901121212121
+-- 12	West	29652.095	71	417.63514084507
+
+-- compare  matched 
+-- predicted 118447.825
+SELECT ROUND(SUM(Sales), 2) FROM Superstore  where  substr(&quot;Order Date&quot;, -4) = '2017' and 
+CAST(substr(&quot;Order Date&quot;, 1, INSTR(&quot;Order Date&quot;, '/')-1) AS INTEGER)=11 ;
+-- compare 118447.82 matched 
+-- For ONLY those 2 months, write a query showing sales per CATEGORY per month.
+-- prediction  6 rows 5 cols
+select CAST(substr(&quot;Order Date&quot;, 1, INSTR(&quot;Order Date&quot;, '/')-1) AS INTEGER) as month, Category as category, Sum(sales) as sales , COUNT(DISTINCT &quot;Order ID&quot;) AS number_of_orders ,
+ SUM(Sales) * 1.0 / COUNT(DISTINCT &quot;Order ID&quot;) AS avg_order_value from Superstore
+ where  substr(&quot;Order Date&quot;, -4) = '2017' and CAST(substr(&quot;Order Date&quot;, 1, INSTR(&quot;Order Date&quot;, '/')-1) AS INTEGER) in (12,11) GROUP by month, Category order by month;
+
+-- output --  FINDING Technology sales were very low 
+-- 11	Furniture	37056.715	85	435.961352941177
+-- 11	Office Supplies	31472.337	180	174.846316666667
+-- 11	Technology	49918.773	79	631.883202531646
+-- 12	Furniture	31407.4668	84	373.898414285714
+-- 12	Office Supplies	30436.942	171	177.993812865497
+-- 12	Technology	21984.91	63	348.966825396825
+-- 
+
+-- compare  matched 
+ -- manager
+ --  overall sales dropped in DEC 2017 by 29.23% ($34.62K) compared with November 2017, 
+--  major decline in Technology category and   East and South
+-- Because the the number of order has  decreased by 14.18 % (261 → 224) with the avg loss of 17.54%(453.82 → 374.24) compared with november
+
+-- [yes ] CAPS
+-- [yes ] STEPS 4/4
+-- [yes ] P/O/C for every query, with numbers
+-- [yes ] steps 4/4 | P/O/C 3/3 | manager %+where+because</sql><current_tab id="0"/></tab_sql></sqlb_project>
