@@ -9,9 +9,10 @@ A store manager wants to understand their sales, profit and loss by region and c
 - Years: 2014–2017
 ## Files and how to run:
 steps
-- Create the database. click on the file-> new database 
-- Import the csv from data folder file -> import csv
-- Open the sql.pro in the analysis folder click on execute button.  file-> open project(browse to data folder find sql.pro file)
+- ✅Create the database. click on new database -> browse project1->data. Give your Database name Supeerstore
+- ✅import the csv as table in database click on file -> import -> table from csv -> browse project1->data and click on the superstore csv file and click open and give name to your table Superstore 
+- ✅Open Database (Ctrl+O) → go to project1 and open the .db file.
+- ✅Go to the Execute SQL tab → click the folder icon at the top of the editor ("Open SQL file") → go to project1 → sql → open analysis.sql file.
 ## Questions Answered
 1. How many unique orders, total sales and total profit?
 2. What are the total sales and profit per Region, highest sales first?
@@ -29,7 +30,10 @@ steps
 - West is the strongest-performing region, while Central has the lowest profit despite generating higher sales than South.
 - The most profitable sub-categories are Copiers, Phones, and Accessories.
 - Tables, Supplies, and Bookcases operate at a loss. Orders with high discounts generated a loss of 123K, compared with a profit of 321K from orders with no discount.
-- Pending Q5,Q7 needs to be rerun. 
+
+ - The top customers in sales is  SM-20320	Sean Miller	25043.05 sales follwed by TC-20980	Tamara Chand	19052.218 and the customer who is at tenth is  CC-12370	Christopher Conant	12129.072
+- Out of four Ship mode the Standard Class	has 2994 orders shipped of 1.358M in sales
+
 
 ## Recommendation
 Next step: check whether Tables, Supplies and Bookcases are mostly sold at high discounts before changing discount rates.
