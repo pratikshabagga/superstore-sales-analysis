@@ -13,7 +13,7 @@ A store manager wants to understand their sales, profit and loss by region and c
 - README.md: this file
 Execute steps
 - Create the database. click on new database -> browse project1->data. Give your Database name Superstore
-- import the csv as table in database click on file -> import -> table from csv -> browse project1->data and click on the superstore csv file and click open and give name to your table Superstore and check the checkbox import the CSV with "Column names in first line" ticked and click open
+- import the csv as table in database click on file -> import -> table from csv -> browse project1->data and click on the superstore csv file and click open and give name to your table Superstore and check the checkbox import the CSV with "Column names in first line" ticked and click ok
 - click Write Changes (Ctrl+S).
 - Go to the Execute SQL tab → click the folder icon at the top of the editor ("Open SQL file") → go to project1 → sql → open analysis.sql file.
 - click Execute all (F5).
