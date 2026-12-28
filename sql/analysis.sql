@@ -32,9 +32,8 @@ select "Sub-Category" , sum(Profit) as Total_Profit from Superstore group by  "S
 -- Tables	-17725.4811
 -- 
 --Q5: Who are the top 10 customers by sales?
--- for this  use sum(sales) then group by   "Customer Name"   then ordering by sum (sales)  in descending for top 10
--- 
-SELECT "Customer ID", "Customer Name", Sum(sales) as total_sales from Superstore group by "Customer ID", "Customer Name" order by  Sum(sales) DESC LIMIT 10;
+-- Prediction  10 rows, 3 cols | descending | top < 2.30M | top roughly 5K–50K
+SELECT "Customer ID", "Customer Name",  ROUND(SUM(Sales), 2)  as total_sales from Superstore group by "Customer ID", "Customer Name" order by  Sum(sales) DESC LIMIT 10;
 
 -- finding  Sean Miller is the top customer in sales 
 -- SM-20320	Sean Miller	25043.05
@@ -47,6 +46,8 @@ SELECT "Customer ID", "Customer Name", Sum(sales) as total_sales from Superstore
 -- HL-15040	Hunter Lopez	12873.298
 -- SE-20110	Sanjit Engle	12209.438
 -- CC-12370	Christopher Conant	12129.072
+--  COMPARE: 10 rows ✓ | 25,043.05 > 19,052.22 > ... ✓ | 25,043.05 < 2.30M ✓ | inside 5K–50K ✓
+
 --Q6: Label each row’s discount as 'None' (0), 'Low' (under 0.2), 'Medium' (under 0.4) or 'High'. What’s the total profit per label?
 -- for mulitple condition i am using Case then use the same output  for further groupby
 select 
@@ -61,6 +62,8 @@ Sum(Profit) as total_profit from Superstore GROUP by discount_level;
 -- finding : High	-122615.6409 Low	10448.1685 Medium	77576.8909 None	320987.6032
 --Q7: How many orders and how much in sales does each Ship Mode have?
 -- use count ( distinct  ) for  counting the orders   Sum(Sales) and  group  them  by Ship mode 
+-- prediction 4 rows 3 cols anchor First Class	787	351428.4229
+
 Select "Ship Mode", Count(DISTINCT "Order ID") as Total_Orders, Sum(Sales) Total_Sales from Superstore GROUP by "Ship Mode";
 --  finding by ship mode
 -- First Class	787	351428.4229
@@ -68,7 +71,8 @@ Select "Ship Mode", Count(DISTINCT "Order ID") as Total_Orders, Sum(Sales) Total
 -- Second Class	964	459193.5694
 -- Standard Class	2994	1358215.743
 -- 
--- 
+-- -- predicted 4 rows 3 cols with anchor First Class	787	351428.4229
+
 -- Q8:What are the total sales per year? 
 -- use substr("Order Date" , -4) to got the year then use sum(sales) group them by substr("Order Date" , -4) 
 select substr("Order Date" , -4) as Year, SUM(Sales) as Total_sales from Superstore GROUP by substr("Order Date" , -4);
@@ -83,4 +87,4 @@ select substr("Order Date" , -4) as Year, SUM(Sales) as Total_sales from Superst
 -- revise the disccount rates according to region and sales of sub Category
 -- need to focus on loss subcategories 
 
---
+--  
