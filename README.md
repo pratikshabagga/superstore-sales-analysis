@@ -16,6 +16,7 @@ Execute steps
 - import the csv as table in database click on file -> import -> table from csv -> browse project1->data and click on the superstore csv file and click open and give name to your table Superstore and check the checkbox import the CSV with "Column names in first line" ticked and click open
 - click Write Changes (Ctrl+S).
 - Go to the Execute SQL tab → click the folder icon at the top of the editor ("Open SQL file") → go to project1 → sql → open analysis.sql file.
+- click Execute all (F5).
 ## Questions Answered
 1. How many unique orders, total sales and total profit?
 2. What are the total sales and profit per Region, highest sales first?
